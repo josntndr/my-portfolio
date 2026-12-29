@@ -4,140 +4,45 @@ const navLinks = document.querySelectorAll(".site-nav a");
 const introScreen = document.querySelector("#intro-screen");
 const introEnter = document.querySelector("#intro-enter");
 const heroSection = document.querySelector("#hero");
-const nameRevealEls = document.querySelectorAll("[data-name-reveal]");
-
 const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+let introTimer;
 
-function revealNameText(el) {
-  const finalText = el.textContent.trim();
+function closeIntro() {
+  if (!introScreen || introScreen.classList.contains("is-hidden")) return;
 
-  if (!finalText || prefersReducedMotion) {
-    el.textContent = finalText;
-    return;
-  }
-
-  const rollingChars = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
-  let frame = 0;
-  const stagger = 2;
-  const holdFrames = 4;
-  const totalFrames = finalText.length * stagger + holdFrames;
-
-  const roll = () => {
-    const text = Array.from(finalText, (char, index) => {
-      if (char === " " || char === ".") {
-        return char;
-      }
-
-      if (frame / stagger > index) {
-        return char;
-      }
-
-      return rollingChars[Math.floor(Math.random() * rollingChars.length)];
-    }).join("");
-
-    el.textContent = text;
-    frame += 1;
-
-    if (frame <= totalFrames) {
-      window.setTimeout(roll, 20);
-      return;
-    }
-
-    el.textContent = finalText;
-  };
-
-  roll();
-}
-
-nameRevealEls.forEach((el) => revealNameText(el));
-
-/* ---------------------------------------------------------------------------
- * Technology Icons - Mouse Parallax Effect
- * ------------------------------------------------------------------------- */
-const techElements = document.querySelectorAll('.tech-showcase [data-depth]');
-const isTouchDevice = 'ontouchstart' in window || navigator.maxTouchPoints > 0;
-
-if (techElements.length && !prefersReducedMotion && !isTouchDevice) {
-  let mouseX = 0;
-  let mouseY = 0;
-  let currentX = 0;
-  let currentY = 0;
-
-  document.addEventListener('mousemove', (e) => {
-    if (!introScreen || introScreen.classList.contains('is-hidden')) return;
-
-    mouseX = (e.clientX / window.innerWidth - 0.5) * 2;
-    mouseY = (e.clientY / window.innerHeight - 0.5) * 2;
-  });
-
-  function updateParallax() {
-    if (!introScreen || introScreen.classList.contains('is-hidden')) return;
-
-    // Smooth interpolation
-    currentX += (mouseX - currentX) * 0.1;
-    currentY += (mouseY - currentY) * 0.1;
-
-    techElements.forEach((element) => {
-      const depth = parseFloat(element.dataset.depth) || 0.02;
-      const moveX = currentX * 50 * depth;
-      const moveY = currentY * 50 * depth;
-
-      element.style.transform = `translate(${moveX}px, ${moveY}px)`;
-    });
-
-    requestAnimationFrame(updateParallax);
-  }
-
-  updateParallax();
-}
-
-function closeIntro(options = {}) {
-  if (!introScreen) {
-    return;
-  }
-
-  const { scrollToPortfolio = false } = options;
-
+  window.clearTimeout(introTimer);
   introScreen.classList.add("is-hidden");
+  introScreen.setAttribute("aria-hidden", "true");
+  introScreen.inert = true;
   document.body.classList.remove("intro-active");
 
   try {
     sessionStorage.setItem("portfolioIntroSeen", "true");
   } catch (error) {
-    // Ignore storage issues and continue with the page.
-  }
-
-  if (scrollToPortfolio && heroSection) {
-    window.requestAnimationFrame(() => {
-      heroSection.scrollIntoView({ behavior: "smooth", block: "start" });
-    });
+    // Storage may be unavailable; the page should still open.
   }
 }
 
 if (introScreen) {
   let introSeen = false;
-
   try {
     introSeen = sessionStorage.getItem("portfolioIntroSeen") === "true";
   } catch (error) {
-    introSeen = false;
+    // Continue without session persistence.
   }
 
-  if (prefersReducedMotion || introSeen) {
+  if (introSeen || window.location.hash) {
     closeIntro();
-  }
-
-  if (introEnter) {
-    introEnter.addEventListener("click", () => {
-      closeIntro({ scrollToPortfolio: true });
+  } else {
+    introTimer = window.setTimeout(closeIntro, 2500);
+    introEnter?.addEventListener("click", closeIntro);
+    window.addEventListener("pointerdown", closeIntro, { once: true });
+    window.addEventListener("wheel", closeIntro, { once: true, passive: true });
+    window.addEventListener("touchstart", closeIntro, { once: true, passive: true });
+    window.addEventListener("keydown", (event) => {
+      if (event.key !== "Tab" && !event.metaKey && !event.ctrlKey && !event.altKey) closeIntro();
     });
   }
-
-  window.addEventListener("keydown", (event) => {
-    if (event.key === "Enter" || event.key === "Escape" || event.key === " ") {
-      closeIntro();
-    }
-  });
 }
 
 if (menuToggle && siteNav) {
