@@ -2042,6 +2042,9 @@ body.intro-active .site-shell {
   border-radius: 48% 48% 1.7rem 1.7rem;
   background: radial-gradient(ellipse at 52% 40%, rgba(244, 114, 182, 0.27), transparent 68%);
   filter: blur(1.2rem);
+  opacity: 0.72;
+  transform: scale(0.98);
+  transition: opacity 360ms ease, transform 360ms ease;
   pointer-events: none;
 }
 
@@ -2053,6 +2056,7 @@ body.intro-active .site-shell {
   border-radius: 48% 48% 1.7rem 1.7rem;
   background: linear-gradient(150deg, rgba(236, 72, 153, 0.35), rgba(190, 24, 93, 0.08) 72%);
   transform: rotate(-3deg);
+  transition: transform 360ms cubic-bezier(0.2, 0.75, 0.25, 1), border-color 360ms ease;
   pointer-events: none;
 }
 
@@ -2091,6 +2095,18 @@ body.intro-active .site-shell {
   transition: border-color 280ms ease;
 }
 
+#about .profile-frame.about-portrait-frame::after {
+  content: "";
+  position: absolute;
+  inset: 0.55rem;
+  z-index: 1;
+  border-radius: 46% 46% 1.05rem 1.05rem;
+  background: linear-gradient(118deg, rgba(255, 255, 255, 0.2), transparent 32%, transparent 72%, rgba(244, 114, 182, 0.1));
+  opacity: 0.2;
+  pointer-events: none;
+  transition: opacity 360ms ease;
+}
+
 #about .profile-image {
   display: block;
   width: 100%;
@@ -2117,6 +2133,28 @@ body.intro-active .site-shell {
   #about .profile-frame.about-portrait-frame:hover .profile-image {
     transform: scale(1.025);
   }
+
+  #about .about-portrait:hover::before {
+    opacity: 1;
+    transform: scale(1.04);
+  }
+
+  #about .about-portrait:hover .about-portrait__shape {
+    border-color: rgba(249, 168, 212, 0.38);
+    transform: rotate(-1.5deg) translateY(-0.12rem);
+  }
+
+  #about .profile-frame.about-portrait-frame:hover::after {
+    opacity: 0.55;
+  }
+
+  #about .about-portrait:hover .about-float-tag--designer {
+    transform: translateX(0.4rem) rotate(-1deg);
+  }
+
+  #about .about-portrait:hover .about-float-tag--developer {
+    transform: translateX(0.4rem) rotate(1deg);
+  }
 }
 
 #about .about-portrait__tags {
@@ -2140,6 +2178,7 @@ body.intro-active .site-shell {
   font-size: 0.94rem;
   font-weight: 650;
   white-space: nowrap;
+  transition: transform 320ms cubic-bezier(0.2, 0.75, 0.25, 1);
 }
 
 #about .about-float-tag--designer {
@@ -2507,6 +2546,18 @@ body.intro-active .site-shell {
     transform: none !important;
     transition: none !important;
   }
+
+  #about .about-portrait::before,
+  #about .about-portrait__shape,
+  #about .about-float-tag,
+  #about .profile-frame.about-portrait-frame::before,
+  #about .profile-frame.about-portrait-frame::after {
+    transition: none !important;
+  }
+
+  #about .about-portrait::before { transform: none !important; }
+  #about .about-portrait__shape { transform: rotate(-3deg) !important; }
+  #about .about-float-tag { transform: none !important; }
 
   #about .profile-frame.about-portrait-frame .profile-image {
     transform: none !important;
