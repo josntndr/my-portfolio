@@ -80,9 +80,10 @@ if (introScreen) {
 }
 
 const heroSection = document.querySelector("#hero");
+const heroTitleStage = heroSection?.querySelector(".hero-title-stage");
 const heroTitleFrame = heroSection?.querySelector(".hero-title-frame");
 
-if (heroTitleFrame) {
+if (heroTitleFrame && heroTitleStage) {
   const drawHeroSelection = () => heroTitleFrame.classList.add("is-drawn");
 
   if (!introScreen || introScreen.classList.contains("is-hidden") || prefersReducedMotion) {
@@ -97,97 +98,133 @@ if (heroTitleFrame) {
     introStateObserver.observe(introScreen, { attributes: true, attributeFilter: ["class"] });
   }
 
-  let titleOffsetX = 0;
-  let titleOffsetY = 0;
-  let dragState = null;
-
   const clamp = (value, min, max) => Math.min(Math.max(value, min), max);
+  const cropHandles = Array.from(heroTitleFrame.querySelectorAll("[data-resize-corner]"));
 
-  const moveHeroTitle = (nextX, nextY) => {
-    const frameBounds = heroTitleFrame.getBoundingClientRect();
+  const readCropBounds = () => {
+    const bounds = heroTitleFrame.getBoundingClientRect();
+    return { left: bounds.left, top: bounds.top, right: bounds.right, bottom: bounds.bottom };
+  };
+
+  const writeCropBounds = ({ left, top, right, bottom }) => {
+    const stageBounds = heroTitleStage.getBoundingClientRect();
+    heroTitleFrame.style.inset = "auto";
+    heroTitleFrame.style.left = `${left - stageBounds.left}px`;
+    heroTitleFrame.style.top = `${top - stageBounds.top}px`;
+    heroTitleFrame.style.width = `${right - left}px`;
+    heroTitleFrame.style.height = `${bottom - top}px`;
+  };
+
+  const resizeCropFromCorner = (corner, startBounds, deltaX, deltaY) => {
     const sectionBounds = heroSection.getBoundingClientRect();
     const edge = 14;
-    const desiredLeft = frameBounds.left + nextX - titleOffsetX;
-    const desiredTop = frameBounds.top + nextY - titleOffsetY;
     const minLeft = sectionBounds.left + edge;
-    const maxLeft = sectionBounds.right - edge - frameBounds.width;
+    const maxRight = sectionBounds.right - edge;
     const minTop = sectionBounds.top + edge;
-    const maxTop = sectionBounds.bottom - edge - frameBounds.height;
-    const nextLeft = maxLeft < minLeft
-      ? sectionBounds.left + (sectionBounds.width - frameBounds.width) / 2
-      : clamp(desiredLeft, minLeft, maxLeft);
-    const nextTop = maxTop < minTop
-      ? sectionBounds.top + (sectionBounds.height - frameBounds.height) / 2
-      : clamp(desiredTop, minTop, maxTop);
+    const maxBottom = sectionBounds.bottom - edge;
+    const minWidth = Math.min(64, Math.max(1, maxRight - minLeft));
+    const minHeight = Math.min(44, Math.max(1, maxBottom - minTop));
+    let { left, top, right, bottom } = startBounds;
 
-    titleOffsetX += nextLeft - frameBounds.left;
-    titleOffsetY += nextTop - frameBounds.top;
-    heroTitleFrame.style.setProperty("--hero-title-x", `${titleOffsetX}px`);
-    heroTitleFrame.style.setProperty("--hero-title-y", `${titleOffsetY}px`);
-  };
-
-  heroTitleFrame.addEventListener("pointerdown", (event) => {
-    if ((event.pointerType === "mouse" && event.button !== 0) || !event.isPrimary) return;
-
-    event.preventDefault();
-    heroTitleFrame.focus({ preventScroll: true });
-    dragState = {
-      pointerId: event.pointerId,
-      startX: event.clientX,
-      startY: event.clientY,
-      offsetX: titleOffsetX,
-      offsetY: titleOffsetY,
-    };
-    heroTitleFrame.classList.add("is-dragging");
-    heroTitleFrame.setPointerCapture(event.pointerId);
-  });
-
-  heroTitleFrame.addEventListener("pointermove", (event) => {
-    if (!dragState || event.pointerId !== dragState.pointerId) return;
-
-    moveHeroTitle(
-      dragState.offsetX + event.clientX - dragState.startX,
-      dragState.offsetY + event.clientY - dragState.startY,
-    );
-  });
-
-  const stopHeroTitleDrag = (event) => {
-    if (!dragState || event.pointerId !== dragState.pointerId) return;
-
-    const pointerId = dragState.pointerId;
-    dragState = null;
-    heroTitleFrame.classList.remove("is-dragging");
-    if (event.type !== "lostpointercapture" && heroTitleFrame.hasPointerCapture(pointerId)) {
-      heroTitleFrame.releasePointerCapture(pointerId);
+    if (corner.endsWith("l")) {
+      left = clamp(startBounds.left + deltaX, minLeft, startBounds.right - minWidth);
+    } else {
+      right = clamp(startBounds.right + deltaX, startBounds.left + minWidth, maxRight);
     }
+
+    if (corner.startsWith("t")) {
+      top = clamp(startBounds.top + deltaY, minTop, startBounds.bottom - minHeight);
+    } else {
+      bottom = clamp(startBounds.bottom + deltaY, startBounds.top + minHeight, maxBottom);
+    }
+
+    writeCropBounds({ left, top, right, bottom });
   };
 
-  heroTitleFrame.addEventListener("pointerup", stopHeroTitleDrag);
-  heroTitleFrame.addEventListener("pointercancel", stopHeroTitleDrag);
-  heroTitleFrame.addEventListener("lostpointercapture", stopHeroTitleDrag);
+  const resetCropFrame = () => {
+    ["inset", "left", "top", "right", "bottom", "width", "height"].forEach((property) => {
+      heroTitleFrame.style.removeProperty(property);
+    });
+  };
 
-  heroTitleFrame.addEventListener("keydown", (event) => {
-    if (event.key === "Home") {
+  let resizeState = null;
+
+  cropHandles.forEach((handle) => {
+    handle.addEventListener("pointerdown", (event) => {
+      if ((event.pointerType === "mouse" && event.button !== 0) || !event.isPrimary) return;
+
       event.preventDefault();
-      moveHeroTitle(0, 0);
-      return;
-    }
+      handle.focus({ preventScroll: true });
+      resizeState = {
+        handle,
+        corner: handle.dataset.resizeCorner,
+        pointerId: event.pointerId,
+        startX: event.clientX,
+        startY: event.clientY,
+        startBounds: readCropBounds(),
+      };
+      handle.setPointerCapture(event.pointerId);
+    });
 
-    const step = event.shiftKey ? 32 : 12;
-    const moves = {
-      ArrowLeft: [-step, 0],
-      ArrowRight: [step, 0],
-      ArrowUp: [0, -step],
-      ArrowDown: [0, step],
+    handle.addEventListener("pointermove", (event) => {
+      if (!resizeState || resizeState.handle !== handle || event.pointerId !== resizeState.pointerId) return;
+
+      resizeCropFromCorner(
+        resizeState.corner,
+        resizeState.startBounds,
+        event.clientX - resizeState.startX,
+        event.clientY - resizeState.startY,
+      );
+    });
+
+    const finishResize = (event) => {
+      if (!resizeState || resizeState.handle !== handle || event.pointerId !== resizeState.pointerId) return;
+
+      const pointerId = resizeState.pointerId;
+      resizeState = null;
+      if (event.type !== "lostpointercapture" && handle.hasPointerCapture(pointerId)) {
+        handle.releasePointerCapture(pointerId);
+      }
     };
-    const movement = moves[event.key];
-    if (!movement) return;
 
-    event.preventDefault();
-    moveHeroTitle(titleOffsetX + movement[0], titleOffsetY + movement[1]);
+    handle.addEventListener("pointerup", finishResize);
+    handle.addEventListener("pointercancel", finishResize);
+    handle.addEventListener("lostpointercapture", finishResize);
+
+    handle.addEventListener("keydown", (event) => {
+      if (event.key === "Home") {
+        event.preventDefault();
+        resetCropFrame();
+        return;
+      }
+
+      const step = event.shiftKey ? 32 : 12;
+      const moves = {
+        ArrowLeft: [-step, 0],
+        ArrowRight: [step, 0],
+        ArrowUp: [0, -step],
+        ArrowDown: [0, step],
+      };
+      const movement = moves[event.key];
+      if (!movement) return;
+
+      event.preventDefault();
+      resizeCropFromCorner(handle.dataset.resizeCorner, readCropBounds(), movement[0], movement[1]);
+    });
   });
 
-  window.addEventListener("resize", () => moveHeroTitle(titleOffsetX, titleOffsetY));
+  window.addEventListener("resize", () => {
+    if (!heroTitleFrame.style.width || !heroTitleFrame.style.height) return;
+
+    const sectionBounds = heroSection.getBoundingClientRect();
+    const frameBounds = readCropBounds();
+    const edge = 14;
+    const width = Math.min(frameBounds.right - frameBounds.left, sectionBounds.width - edge * 2);
+    const height = Math.min(frameBounds.bottom - frameBounds.top, sectionBounds.height - edge * 2);
+    const left = clamp(frameBounds.left, sectionBounds.left + edge, sectionBounds.right - edge - width);
+    const top = clamp(frameBounds.top, sectionBounds.top + edge, sectionBounds.bottom - edge - height);
+    writeCropBounds({ left, top, right: left + width, bottom: top + height });
+  });
 }
 
 if (menuToggle && siteNav) {

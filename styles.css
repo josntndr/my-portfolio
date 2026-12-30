@@ -1531,21 +1531,7 @@ body.intro-active .site-shell {
   z-index: 2;
   inset: -0.12em -0.22em;
   box-sizing: border-box;
-  translate: var(--hero-title-x, 0px) var(--hero-title-y, 0px);
-  cursor: grab;
-  touch-action: none;
-  user-select: none;
-  -webkit-user-select: none;
-}
-
-.hero-title-frame:active,
-.hero-title-frame.is-dragging {
-  cursor: grabbing;
-}
-
-.hero-title-frame:focus-visible {
-  outline: 2px solid #f9a8d4;
-  outline-offset: 8px;
+  pointer-events: none;
 }
 
 .hero-title-frame__help {
@@ -1577,12 +1563,24 @@ body.intro-active .site-shell {
 .hero-title-frame__handle {
   position: absolute;
   z-index: 1;
+  display: block;
   width: 11px;
   height: 11px;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
   border: 1px solid #f472b6;
   border-radius: 1px;
   background: #f472b6;
   opacity: 0;
+  appearance: none;
+  pointer-events: auto;
+  touch-action: none;
+}
+
+.hero-title-frame__handle:focus-visible {
+  outline: 2px solid #fff0f7;
+  outline-offset: 3px;
 }
 
 .hero-title-frame.is-drawn .hero-title-frame__handle {
@@ -1593,6 +1591,12 @@ body.intro-active .site-shell {
 .hero-title-frame__handle--tr { top: -5px; right: -5px; }
 .hero-title-frame__handle--bl { bottom: -5px; left: -5px; }
 .hero-title-frame__handle--br { right: -5px; bottom: -5px; }
+
+.hero-title-frame__handle--tl,
+.hero-title-frame__handle--br { cursor: nwse-resize; }
+
+.hero-title-frame__handle--tr,
+.hero-title-frame__handle--bl { cursor: nesw-resize; }
 
 @keyframes hero-selection-draw {
   to { clip-path: inset(0); }
