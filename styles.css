@@ -3409,18 +3409,6 @@ body.intro-active .site-shell {
   animation-delay: -2.5s;
 }
 
-.tech-showcase .tech-icon--near::after {
-  content: "";
-  position: absolute;
-  inset: -7%;
-  z-index: -1;
-  border-radius: 38%;
-  pointer-events: none;
-  background: rgba(255, 255, 255, 0.32);
-  box-shadow: 0 18px 38px rgba(190, 24, 93, 0.09), inset 0 1px 1px rgba(255, 255, 255, 0.7);
-  transform: rotate(-8deg) scale(0.9);
-}
-
 @keyframes intro-icon-halo {
   50% { transform: scale(1.22); opacity: 0.6; }
 }
