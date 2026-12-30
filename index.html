@@ -13,7 +13,7 @@
     href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap"
     rel="stylesheet">
   <link rel="icon" type="image/svg+xml" href="images/logo.svg">
-  <link rel="stylesheet" href="styles.css?v=hero-plum-selection-1">
+  <link rel="stylesheet" href="styles.css?v=hero-plum-selection-2">
   <noscript>
     <style>
       body {
@@ -125,15 +125,17 @@
         <div class="hero-copy">
           <h1 data-reveal>
             <span class="hero-name">Josephine J.</span>
-            <span class="hero-title-frame" tabindex="0" aria-describedby="hero-title-move-help" aria-keyshortcuts="ArrowLeft ArrowRight ArrowUp ArrowDown Home">
+            <span class="hero-title-stage">
               <span class="hero-name text-gradient">Santander</span>
-              <span class="hero-title-frame__handle hero-title-frame__handle--tl" aria-hidden="true"></span>
-              <span class="hero-title-frame__handle hero-title-frame__handle--tr" aria-hidden="true"></span>
-              <span class="hero-title-frame__handle hero-title-frame__handle--bl" aria-hidden="true"></span>
-              <span class="hero-title-frame__handle hero-title-frame__handle--br" aria-hidden="true"></span>
+              <span class="hero-title-frame" tabindex="0" aria-label="Movable crop frame around Santander" aria-describedby="hero-title-move-help" aria-keyshortcuts="ArrowLeft ArrowRight ArrowUp ArrowDown Home">
+                <span class="hero-title-frame__handle hero-title-frame__handle--tl" aria-hidden="true"></span>
+                <span class="hero-title-frame__handle hero-title-frame__handle--tr" aria-hidden="true"></span>
+                <span class="hero-title-frame__handle hero-title-frame__handle--bl" aria-hidden="true"></span>
+                <span class="hero-title-frame__handle hero-title-frame__handle--br" aria-hidden="true"></span>
+              </span>
             </span>
           </h1>
-          <p class="hero-title-frame__help" id="hero-title-move-help">Drag this surname to move it. Focus it and use the arrow keys to move it, or Home to reset.</p>
+          <p class="hero-title-frame__help" id="hero-title-move-help">Drag the crop frame without moving the text. Focus it and use the arrow keys to move it, or Home to reset.</p>
           <p class="hero-role" data-reveal>
             <span class="hero-role__static">I build</span>
             <span class="hero-role__rotate" id="hero-rotate" aria-live="polite">clean web interfaces</span>
@@ -838,7 +840,7 @@
     </svg>
   </button>
 
-  <script src="script.js"></script>
+  <script src="script.js?v=hero-crop-frame-2"></script>
 </body>
 
 </html>
