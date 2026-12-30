@@ -2008,39 +2008,6 @@ body.intro-active .site-shell {
     linear-gradient(128deg, #1b1018 0%, #24131e 55%, #1c1119 100%);
 }
 
-#about::before,
-#about::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  pointer-events: none;
-}
-
-#about::before {
-  opacity: 0;
-  background: radial-gradient(
-    ellipse 330px 260px at var(--about-cursor-x, -1000px) var(--about-cursor-y, -1000px),
-    rgba(244, 114, 182, 0.2),
-    transparent 76%
-  );
-  transition: opacity 220ms ease;
-}
-
-#about::after {
-  opacity: 0.36;
-  background-image:
-    linear-gradient(rgba(244, 114, 182, 0.1) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(244, 114, 182, 0.1) 1px, transparent 1px);
-  background-size: 34px 34px;
-  mask-image: radial-gradient(circle 240px at var(--about-cursor-x, -1000px) var(--about-cursor-y, -1000px), #000 0%, transparent 100%);
-  -webkit-mask-image: radial-gradient(circle 240px at var(--about-cursor-x, -1000px) var(--about-cursor-y, -1000px), #000 0%, transparent 100%);
-}
-
-#about.is-pointer-active::before {
-  opacity: 1;
-}
-
 #about > .container {
   position: relative;
   z-index: 1;
@@ -2485,11 +2452,6 @@ body.intro-active .site-shell {
   #about .about-heading__accent::after {
     transform: scaleX(1);
     animation: none;
-  }
-
-  #about::before,
-  #about::after {
-    display: none;
   }
 
   #about .about-portrait-frame,

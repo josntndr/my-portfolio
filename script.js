@@ -262,45 +262,19 @@ if (aboutTabs.length) {
   });
 }
 
-if (aboutSection && !prefersReducedMotion && window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
-  let pendingCursorX = 0;
-  let pendingCursorY = 0;
-  let cursorFrame = 0;
-
-  aboutSection.addEventListener("pointermove", (event) => {
-    const bounds = aboutSection.getBoundingClientRect();
-    pendingCursorX = event.clientX - bounds.left;
-    pendingCursorY = event.clientY - bounds.top;
-    if (cursorFrame) return;
-
-    cursorFrame = window.requestAnimationFrame(() => {
-      aboutSection.style.setProperty("--about-cursor-x", `${pendingCursorX}px`);
-      aboutSection.style.setProperty("--about-cursor-y", `${pendingCursorY}px`);
-      aboutSection.classList.add("is-pointer-active");
-      cursorFrame = 0;
-    });
+if (aboutPortraitFrame && !prefersReducedMotion && window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+  aboutPortraitFrame.addEventListener("pointermove", (event) => {
+    const bounds = aboutPortraitFrame.getBoundingClientRect();
+    const offsetX = (event.clientX - bounds.left) / bounds.width - 0.5;
+    const offsetY = (event.clientY - bounds.top) / bounds.height - 0.5;
+    aboutPortraitFrame.style.setProperty("--about-tilt-x", `${(-offsetY * 4).toFixed(2)}deg`);
+    aboutPortraitFrame.style.setProperty("--about-tilt-y", `${(offsetX * 5).toFixed(2)}deg`);
   });
 
-  aboutSection.addEventListener("pointerleave", () => {
-    if (cursorFrame) window.cancelAnimationFrame(cursorFrame);
-    cursorFrame = 0;
-    aboutSection.classList.remove("is-pointer-active");
+  aboutPortraitFrame.addEventListener("pointerleave", () => {
+    aboutPortraitFrame.style.setProperty("--about-tilt-x", "0deg");
+    aboutPortraitFrame.style.setProperty("--about-tilt-y", "0deg");
   });
-
-  if (aboutPortraitFrame) {
-    aboutPortraitFrame.addEventListener("pointermove", (event) => {
-      const bounds = aboutPortraitFrame.getBoundingClientRect();
-      const offsetX = (event.clientX - bounds.left) / bounds.width - 0.5;
-      const offsetY = (event.clientY - bounds.top) / bounds.height - 0.5;
-      aboutPortraitFrame.style.setProperty("--about-tilt-x", `${(-offsetY * 4).toFixed(2)}deg`);
-      aboutPortraitFrame.style.setProperty("--about-tilt-y", `${(offsetX * 5).toFixed(2)}deg`);
-    });
-
-    aboutPortraitFrame.addEventListener("pointerleave", () => {
-      aboutPortraitFrame.style.setProperty("--about-tilt-x", "0deg");
-      aboutPortraitFrame.style.setProperty("--about-tilt-y", "0deg");
-    });
-  }
 }
 
 if (menuToggle && siteNav) {
