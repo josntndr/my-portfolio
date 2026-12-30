@@ -4065,21 +4065,6 @@ body.intro-active .site-shell {
   background-clip: text;
 }
 
-.intro-name.is-typing::after {
-  content: "";
-  display: inline-block;
-  width: 0.055em;
-  height: 0.82em;
-  margin-left: 0.06em;
-  vertical-align: -0.08em;
-  background: #be185d;
-  animation: intro-caret-blink 0.7s step-end infinite;
-}
-
-@keyframes intro-caret-blink {
-  50% { opacity: 0; }
-}
-
 .intro-screen__role {
   max-width: 38rem;
   margin: 1.1rem 0 0;
@@ -4199,7 +4184,6 @@ body.intro-active .site-shell {
   .tech-showcase .tech-icon::before { animation: none !important; }
   .intro-cta::before { transition: none !important; }
   .intro-screen__spotlight { display: none; }
-  .intro-name.is-typing::after { animation: none !important; }
   .tech-showcase .tech-icon { opacity: 1; animation: none !important; }
   .tech-showcase .tech-3d-img { animation: none !important; }
 }
