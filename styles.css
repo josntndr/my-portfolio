@@ -2101,6 +2101,72 @@ body.intro-active .site-shell {
 }
 
 /* ---------- Info grid / cards ---------- */
+.experience-list {
+  display: grid;
+  gap: 1.1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.experience-card {
+  display: block;
+  padding: 1.6rem;
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--accent-3);
+  border-radius: var(--radius-md);
+  background: rgba(255, 255, 255, 0.82);
+  box-shadow: var(--shadow-soft);
+  transition: transform 0.3s var(--ease-out), box-shadow 0.3s ease;
+}
+
+.experience-card__heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.experience-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow);
+}
+
+.experience-card__period {
+  flex: 0 0 auto;
+  margin: 0;
+  color: #be185d;
+  font-size: 0.9rem;
+  font-weight: 700;
+  text-align: right;
+}
+
+.experience-card__heading h3 {
+  margin: 0;
+  font-size: clamp(1.25rem, 2.5vw, 1.55rem);
+}
+
+.experience-card__role {
+  margin: 0.4rem 0 0;
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.experience-card__highlights {
+  display: grid;
+  gap: 0.5rem;
+  margin: 1rem 0 0;
+  padding-left: 1.2rem;
+  color: var(--muted);
+  line-height: 1.65;
+}
+
+@media (max-width: 620px) {
+  .experience-card { padding: 1.25rem; }
+  .experience-card__heading { flex-direction: column; gap: 0.55rem; }
+  .experience-card__period { text-align: left; }
+}
+
 .info-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
