@@ -21,7 +21,7 @@ function typeIntroName() {
       window.clearInterval(introTypingTimer);
       introName.classList.remove("is-typing");
     }
-  }, 75);
+  }, 105);
 }
 
 function closeIntro() {
