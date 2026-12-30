@@ -96,6 +96,98 @@ if (heroTitleFrame) {
     });
     introStateObserver.observe(introScreen, { attributes: true, attributeFilter: ["class"] });
   }
+
+  let titleOffsetX = 0;
+  let titleOffsetY = 0;
+  let dragState = null;
+
+  const clamp = (value, min, max) => Math.min(Math.max(value, min), max);
+
+  const moveHeroTitle = (nextX, nextY) => {
+    const frameBounds = heroTitleFrame.getBoundingClientRect();
+    const sectionBounds = heroSection.getBoundingClientRect();
+    const edge = 14;
+    const desiredLeft = frameBounds.left + nextX - titleOffsetX;
+    const desiredTop = frameBounds.top + nextY - titleOffsetY;
+    const minLeft = sectionBounds.left + edge;
+    const maxLeft = sectionBounds.right - edge - frameBounds.width;
+    const minTop = sectionBounds.top + edge;
+    const maxTop = sectionBounds.bottom - edge - frameBounds.height;
+    const nextLeft = maxLeft < minLeft
+      ? sectionBounds.left + (sectionBounds.width - frameBounds.width) / 2
+      : clamp(desiredLeft, minLeft, maxLeft);
+    const nextTop = maxTop < minTop
+      ? sectionBounds.top + (sectionBounds.height - frameBounds.height) / 2
+      : clamp(desiredTop, minTop, maxTop);
+
+    titleOffsetX += nextLeft - frameBounds.left;
+    titleOffsetY += nextTop - frameBounds.top;
+    heroTitleFrame.style.setProperty("--hero-title-x", `${titleOffsetX}px`);
+    heroTitleFrame.style.setProperty("--hero-title-y", `${titleOffsetY}px`);
+  };
+
+  heroTitleFrame.addEventListener("pointerdown", (event) => {
+    if ((event.pointerType === "mouse" && event.button !== 0) || !event.isPrimary) return;
+
+    event.preventDefault();
+    heroTitleFrame.focus({ preventScroll: true });
+    dragState = {
+      pointerId: event.pointerId,
+      startX: event.clientX,
+      startY: event.clientY,
+      offsetX: titleOffsetX,
+      offsetY: titleOffsetY,
+    };
+    heroTitleFrame.classList.add("is-dragging");
+    heroTitleFrame.setPointerCapture(event.pointerId);
+  });
+
+  heroTitleFrame.addEventListener("pointermove", (event) => {
+    if (!dragState || event.pointerId !== dragState.pointerId) return;
+
+    moveHeroTitle(
+      dragState.offsetX + event.clientX - dragState.startX,
+      dragState.offsetY + event.clientY - dragState.startY,
+    );
+  });
+
+  const stopHeroTitleDrag = (event) => {
+    if (!dragState || event.pointerId !== dragState.pointerId) return;
+
+    const pointerId = dragState.pointerId;
+    dragState = null;
+    heroTitleFrame.classList.remove("is-dragging");
+    if (event.type !== "lostpointercapture" && heroTitleFrame.hasPointerCapture(pointerId)) {
+      heroTitleFrame.releasePointerCapture(pointerId);
+    }
+  };
+
+  heroTitleFrame.addEventListener("pointerup", stopHeroTitleDrag);
+  heroTitleFrame.addEventListener("pointercancel", stopHeroTitleDrag);
+  heroTitleFrame.addEventListener("lostpointercapture", stopHeroTitleDrag);
+
+  heroTitleFrame.addEventListener("keydown", (event) => {
+    if (event.key === "Home") {
+      event.preventDefault();
+      moveHeroTitle(0, 0);
+      return;
+    }
+
+    const step = event.shiftKey ? 32 : 12;
+    const moves = {
+      ArrowLeft: [-step, 0],
+      ArrowRight: [step, 0],
+      ArrowUp: [0, -step],
+      ArrowDown: [0, step],
+    };
+    const movement = moves[event.key];
+    if (!movement) return;
+
+    event.preventDefault();
+    moveHeroTitle(titleOffsetX + movement[0], titleOffsetY + movement[1]);
+  });
+
+  window.addEventListener("resize", () => moveHeroTitle(titleOffsetX, titleOffsetY));
 }
 
 if (menuToggle && siteNav) {
