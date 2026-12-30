@@ -2167,11 +2167,31 @@ body.intro-active .site-shell {
 }
 
 #about .about-heading__accent {
+  position: relative;
+  display: inline-block;
   color: #f472b6;
-  text-decoration-line: underline;
-  text-decoration-color: rgba(219, 39, 119, 0.5);
-  text-decoration-thickness: 0.14em;
-  text-underline-offset: 0.11em;
+  text-shadow: 0 0 0.45em rgba(244, 114, 182, 0.14);
+}
+
+#about .about-heading__accent::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: -0.07em;
+  left: 0;
+  height: 0.12em;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #f472b6, #db2777);
+  transform: scaleX(0);
+  transform-origin: left center;
+}
+
+#about .about-content.is-visible .about-heading__accent::after {
+  animation: about-accent-draw 720ms cubic-bezier(0.2, 0.7, 0.25, 1) 180ms both;
+}
+
+@keyframes about-accent-draw {
+  to { transform: scaleX(1); }
 }
 
 #about .about-lead {
@@ -2462,6 +2482,11 @@ body.intro-active .site-shell {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  #about .about-heading__accent::after {
+    transform: scaleX(1);
+    animation: none;
+  }
+
   #about::before,
   #about::after {
     display: none;
