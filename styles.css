@@ -102,17 +102,6 @@ h3 {
     var(--bg);
 }
 
-.site-bg__grid {
-  position: absolute;
-  inset: -2px;
-  background-image:
-    linear-gradient(rgba(190, 24, 93, 0.05) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(190, 24, 93, 0.05) 1px, transparent 1px);
-  background-size: 48px 48px;
-  mask-image: radial-gradient(circle at 50% 30%, #000 0%, transparent 78%);
-  -webkit-mask-image: radial-gradient(circle at 50% 30%, #000 0%, transparent 78%);
-}
-
 .site-bg__blob {
   position: absolute;
   width: 46vw;
