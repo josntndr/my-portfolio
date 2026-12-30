@@ -2113,7 +2113,6 @@ body.intro-active .site-shell {
   display: block;
   padding: 1.6rem;
   border: 1px solid var(--line);
-  border-left: 4px solid var(--accent-3);
   border-radius: var(--radius-md);
   background: rgba(255, 255, 255, 0.82);
   box-shadow: var(--shadow-soft);
