@@ -2133,6 +2133,12 @@ body.intro-active .site-shell {
   gap: 1rem;
 }
 
+.experience-card__meta {
+  display: grid;
+  justify-items: end;
+  gap: 0.35rem;
+}
+
 .experience-card:hover {
   transform: translateY(-4px);
   box-shadow: var(--shadow);
@@ -2162,7 +2168,6 @@ body.intro-active .site-shell {
   display: inline-flex;
   align-items: center;
   gap: 0.35rem;
-  margin-left: 0.55rem;
   color: #9d174d;
   font-size: 0.68rem;
   font-weight: 700;
@@ -2190,6 +2195,7 @@ body.intro-active .site-shell {
 @media (max-width: 620px) {
   .experience-card { padding: 1.25rem; }
   .experience-card__heading { flex-direction: column; gap: 0.55rem; }
+  .experience-card__meta { justify-items: start; }
   .experience-card__period { text-align: left; }
 }
 
