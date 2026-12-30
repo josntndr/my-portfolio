@@ -53,6 +53,29 @@ if (introScreen) {
   } else {
     typeIntroName();
     introScreen.addEventListener("click", closeIntro, { once: true });
+
+    if (!prefersReducedMotion && window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+      const icons = introScreen.querySelectorAll(".tech-showcase .tech-icon");
+
+      introScreen.addEventListener("pointermove", (event) => {
+        const bounds = introScreen.getBoundingClientRect();
+        const x = (event.clientX - bounds.left) / bounds.width;
+        const y = (event.clientY - bounds.top) / bounds.height;
+        introScreen.style.setProperty("--spotlight-x", `${x * 100}%`);
+        introScreen.style.setProperty("--spotlight-y", `${y * 100}%`);
+        introScreen.classList.add("is-pointer-active");
+
+        icons.forEach((icon) => {
+          const depth = icon.classList.contains("tech-icon--near") ? 14 : icon.classList.contains("tech-icon--mid") ? 9 : 5;
+          icon.style.translate = `${((x - 0.5) * depth * 2).toFixed(1)}px ${((y - 0.5) * depth * 2).toFixed(1)}px`;
+        });
+      });
+
+      introScreen.addEventListener("pointerleave", () => {
+        introScreen.classList.remove("is-pointer-active");
+        icons.forEach((icon) => { icon.style.translate = "0 0"; });
+      });
+    }
   }
 }
 
