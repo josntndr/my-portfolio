@@ -1689,10 +1689,10 @@ body.intro-active .site-shell {
 
 .hero-role__rotate {
   display: inline-block;
-  width: 24ch;
+  width: auto;
   max-width: 100%;
   color: #f472b6;
-  text-align: left;
+  text-align: center;
   white-space: nowrap;
   transition: opacity 0.65s ease, transform 0.65s ease;
 }
