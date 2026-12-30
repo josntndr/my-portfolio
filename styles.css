@@ -1497,7 +1497,93 @@ body.intro-active .site-shell {
   align-items: center;
 }
 
+.hero-visuals {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.hero-visual {
+  position: absolute;
+  width: 196px;
+  padding: 18px;
+  border: 1px solid rgba(190, 24, 93, 0.16);
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.62);
+  box-shadow: 0 22px 55px rgba(111, 34, 70, 0.11), inset 0 1px rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(12px);
+  opacity: 0.86;
+  animation: hero-panel-float 7s ease-in-out infinite;
+}
+
+.hero-visual--code {
+  top: 23%;
+  left: 3%;
+  display: grid;
+  gap: 13px;
+  transform: rotate(-7deg);
+}
+
+.hero-visual--preview {
+  right: 3%;
+  bottom: 17%;
+  width: 220px;
+  transform: rotate(6deg);
+  animation-delay: -3.5s;
+}
+
+.hero-visual__top {
+  display: block;
+  height: 13px;
+  margin: -18px -18px 16px;
+  border-radius: 20px 20px 0 0;
+  background: linear-gradient(90deg, #f9a8d4, #fce7f3 72%);
+}
+
+.hero-visual__line {
+  display: block;
+  height: 8px;
+  border-radius: 999px;
+  background: #fbcfe8;
+}
+
+.hero-visual__line--long { width: 90%; background: #f472b6; }
+.hero-visual__line--medium { width: 72%; background: #f9a8d4; }
+.hero-visual__line--short { width: 48%; }
+
+.hero-visual__banner {
+  display: block;
+  height: 58px;
+  border-radius: 10px;
+  background: linear-gradient(125deg, #fbcfe8, #f472b6);
+}
+
+.hero-visual__tiles {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.hero-visual__tiles i {
+  flex: 1;
+  height: 36px;
+  border-radius: 7px;
+  background: #fce7f3;
+  border: 1px solid #fbcfe8;
+}
+
+@keyframes hero-panel-float {
+  50% { translate: 0 -12px; }
+}
+
+@media (max-width: 1280px) {
+  .hero-visuals { display: none; }
+}
+
 .hero-layout {
+  position: relative;
+  z-index: 1;
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   justify-items: center;
@@ -3201,6 +3287,7 @@ body.intro-active .site-shell {
 
 /* ---------- Reduced motion ---------- */
 @media (prefers-reduced-motion: reduce) {
+  .hero-visual { animation: none !important; }
   html {
     scroll-behavior: auto;
   }
