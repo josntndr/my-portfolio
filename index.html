@@ -13,7 +13,7 @@
     href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap"
     rel="stylesheet">
   <link rel="icon" type="image/svg+xml" href="images/logo.svg">
-  <link rel="stylesheet" href="styles.css?v=hero-plum-selection-3">
+  <link rel="stylesheet" href="styles.css?v=about-redesign-1">
   <noscript>
     <style>
       body {
@@ -174,45 +174,111 @@
       </div>
     </section>
 
-    <section class="section section-framed" id="about">
+    <section class="section section-framed about-section" id="about" aria-labelledby="about-heading">
       <div class="container">
-        <div class="section-heading" data-reveal>
-          <p class="section-kicker"><span class="section-kicker__num">01</span> About</p>
-          <h2>A little about me</h2>
-        </div>
-
         <div class="about-layout">
-          <div class="profile-block" data-reveal>
-            <div class="profile-frame">
+          <div class="about-portrait" data-reveal>
+            <div class="about-portrait__shape" aria-hidden="true"></div>
+            <div class="profile-frame about-portrait-frame" data-design-label="Portrait frame">
               <img src="images/profile.jpg" alt="Josephine Santander" class="profile-image" loading="lazy">
+            </div>
+            <div class="about-portrait__tags" role="group" aria-label="Design and development roles">
+              <span class="about-float-tag about-float-tag--designer">Designer</span>
+              <span class="about-float-tag about-float-tag--developer">Developer</span>
             </div>
           </div>
 
           <div class="about-content" data-reveal data-reveal-delay="1">
+            <div class="about-heading" data-design-label="Space Grotesk headings · Inter body">
+              <p class="section-kicker"><span class="section-kicker__num">01</span> About</p>
+              <h2 id="about-heading">A little <span class="about-heading__accent">about me</span></h2>
+            </div>
+
             <p class="about-lead">
               I'm a software engineering student who enjoys turning ideas into clean, usable, and
               visually engaging web experiences.
             </p>
-            <p>
-              I care about the small details — spacing, framing, and type scale — that make an
-              interface feel polished and effortless. This portfolio reflects how I like to work:
-              calm, modern, and intentional.
-            </p>
 
-            <div class="about-points">
-              <article>
-                <span>01</span>
-                <p>A clean, readable layout with enough breathing room to feel genuinely polished.</p>
+            <div class="about-tabs" role="tablist" aria-label="About information">
+              <button class="about-tab is-active" id="about-tab-approach" type="button" role="tab"
+                aria-selected="true" aria-controls="about-panel-approach" tabindex="0">My approach</button>
+              <button class="about-tab" id="about-tab-education" type="button" role="tab"
+                aria-selected="false" aria-controls="about-panel-education" tabindex="-1">Education</button>
+              <button class="about-tab" id="about-tab-current" type="button" role="tab"
+                aria-selected="false" aria-controls="about-panel-current" tabindex="-1">Right now</button>
+            </div>
+
+            <div class="about-tabpanel" id="about-panel-approach" role="tabpanel"
+              aria-labelledby="about-tab-approach" tabindex="0">
+              <p>
+                I care about the small details — spacing, framing, and type scale — that make an
+                interface feel polished and effortless. This portfolio reflects how I like to work:
+                calm, modern, and intentional.
+              </p>
+            </div>
+            <div class="about-tabpanel about-tabpanel--education" id="about-panel-education" role="tabpanel"
+              aria-labelledby="about-tab-education" tabindex="0" hidden>
+              <article class="about-education-item">
+                <span>2023 – Present</span>
+                <h3>FEU Institute of Technology</h3>
+                <p>Bachelor of Science in Computer Science with specialization in Software Engineering</p>
               </article>
-              <article>
-                <span>02</span>
-                <p>Built to grow — ready to support real photos, stories, and project highlights.</p>
-              </article>
-              <article>
-                <span>03</span>
-                <p>Designed to stay accessible and responsive across desktop, tablet, and mobile.</p>
+              <article class="about-education-item">
+                <span>2021 – 2023</span>
+                <h3>University of Perpetual Help System DALTA - Molino Campus</h3>
+                <p>Information and Communication Technology (ICT)</p>
               </article>
             </div>
+            <div class="about-tabpanel about-tabpanel--current" id="about-panel-current" role="tabpanel"
+              aria-labelledby="about-tab-current" tabindex="0" hidden>
+              <div class="about-current-role">
+                <div>
+                  <h3>Software Quality Assurance Tester</h3>
+                  <p>Baytech BPO Corporation</p>
+                </div>
+                <div class="about-current-meta">
+                  <span class="about-internship-tag">Internship</span>
+                  <span>Dec 2026 – Present</span>
+                </div>
+              </div>
+            </div>
+
+            <ul class="about-skill-tags" aria-label="Skills">
+              <li>UI/UX design</li>
+              <li>Frontend</li>
+              <li>PHP + MySQL</li>
+              <li>QA testing</li>
+            </ul>
+          </div>
+
+          <div class="about-value-grid" aria-label="What I value in my work">
+            <article class="about-value-card" data-reveal data-reveal-delay="1" data-design-label="Card · Clean layouts">
+              <div class="about-value-card__surface">
+                <span class="about-value-card__number">01</span>
+                <h3>Clean layouts</h3>
+                <p>A clean, readable layout with enough breathing room to feel genuinely polished.</p>
+              </div>
+            </article>
+            <article class="about-value-card" data-reveal data-reveal-delay="2" data-design-label="Card · Built to grow">
+              <div class="about-value-card__surface">
+                <span class="about-value-card__number">02</span>
+                <h3>Built to grow</h3>
+                <p>Built to grow — ready to support real photos, stories, and project highlights.</p>
+              </div>
+            </article>
+            <article class="about-value-card" data-reveal data-reveal-delay="3" data-design-label="Card · Works everywhere">
+              <div class="about-value-card__surface">
+                <span class="about-value-card__number">03</span>
+                <h3>Works everywhere</h3>
+                <p>Designed to stay accessible and responsive across desktop, tablet, and mobile.</p>
+              </div>
+            </article>
+          </div>
+
+          <div class="about-design-controls">
+            <button class="about-design-toggle" id="about-design-toggle" type="button" aria-pressed="false">
+              Design view
+            </button>
           </div>
         </div>
       </div>
@@ -840,7 +906,7 @@
     </svg>
   </button>
 
-  <script src="script.js?v=hero-crop-frame-2"></script>
+  <script src="script.js?v=about-redesign-1"></script>
 </body>
 
 </html>
