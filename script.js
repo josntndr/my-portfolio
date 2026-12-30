@@ -81,8 +81,6 @@ if (introScreen) {
 
 const heroSection = document.querySelector("#hero");
 const heroTitleFrame = heroSection?.querySelector(".hero-title-frame");
-const heroVisualCards = heroSection?.querySelectorAll(".hero-visual");
-const hasFinePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
 
 if (heroTitleFrame) {
   const drawHeroSelection = () => heroTitleFrame.classList.add("is-drawn");
@@ -98,60 +96,6 @@ if (heroTitleFrame) {
     });
     introStateObserver.observe(introScreen, { attributes: true, attributeFilter: ["class"] });
   }
-}
-
-if (heroSection && !prefersReducedMotion && hasFinePointer) {
-  let pointerTargetX = 0;
-  let pointerTargetY = 0;
-  let pointerCurrentX = 0;
-  let pointerCurrentY = 0;
-  let pointerFrame = 0;
-
-  const easeHeroLight = () => {
-    pointerCurrentX += (pointerTargetX - pointerCurrentX) * 0.18;
-    pointerCurrentY += (pointerTargetY - pointerCurrentY) * 0.18;
-    heroSection.style.setProperty("--hero-pointer-x", `${pointerCurrentX.toFixed(1)}px`);
-    heroSection.style.setProperty("--hero-pointer-y", `${pointerCurrentY.toFixed(1)}px`);
-
-    if (Math.abs(pointerTargetX - pointerCurrentX) > 0.35 || Math.abs(pointerTargetY - pointerCurrentY) > 0.35) {
-      pointerFrame = window.requestAnimationFrame(easeHeroLight);
-    } else {
-      pointerCurrentX = pointerTargetX;
-      pointerCurrentY = pointerTargetY;
-      heroSection.style.setProperty("--hero-pointer-x", `${pointerCurrentX.toFixed(1)}px`);
-      heroSection.style.setProperty("--hero-pointer-y", `${pointerCurrentY.toFixed(1)}px`);
-      pointerFrame = 0;
-    }
-  };
-
-  heroSection.addEventListener("pointermove", (event) => {
-    const bounds = heroSection.getBoundingClientRect();
-    const localX = event.clientX - bounds.left;
-    const localY = event.clientY - bounds.top;
-    const offsetX = localX / bounds.width - 0.5;
-    const offsetY = localY / bounds.height - 0.5;
-
-    pointerTargetX = localX;
-    pointerTargetY = localY;
-    if (!pointerFrame) pointerFrame = window.requestAnimationFrame(easeHeroLight);
-    heroSection.classList.add("is-pointer-active");
-
-    heroVisualCards?.forEach((card, index) => {
-      const depth = index === 0 ? 13 : -13;
-      card.style.setProperty("--hero-card-x", `${(-offsetX * depth).toFixed(1)}px`);
-      card.style.setProperty("--hero-card-y", `${(-offsetY * 8).toFixed(1)}px`);
-    });
-  });
-
-  heroSection.addEventListener("pointerleave", () => {
-    window.cancelAnimationFrame(pointerFrame);
-    pointerFrame = 0;
-    heroSection.classList.remove("is-pointer-active");
-    heroVisualCards?.forEach((card) => {
-      card.style.setProperty("--hero-card-x", "0px");
-      card.style.setProperty("--hero-card-y", "0px");
-    });
-  });
 }
 
 if (menuToggle && siteNav) {
@@ -688,8 +632,8 @@ const rotateEl = document.querySelector("#hero-rotate");
 
 if (rotateEl && !prefersReducedMotion) {
   const words = [
-    "smooth user experiences",
     "clean web interfaces",
+    "smooth user experiences",
     "responsive dashboards",
   ];
   let wordIndex = 0;
