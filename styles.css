@@ -3270,6 +3270,11 @@ body.intro-active .site-shell {
   visibility: hidden;
 }
 
+.intro-screen__title::after {
+  content: none;
+  display: none;
+}
+
 .intro-name {
   position: absolute;
   inset: 0;
