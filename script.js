@@ -2,11 +2,32 @@ const menuToggle = document.querySelector(".menu-toggle");
 const siteNav = document.querySelector(".site-nav");
 const navLinks = document.querySelectorAll(".site-nav a");
 const introScreen = document.querySelector("#intro-screen");
+const introName = introScreen?.querySelector(".intro-name");
 const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+let introTypingTimer;
+
+function typeIntroName() {
+  if (!introName || prefersReducedMotion) return;
+
+  const letters = Array.from(introName.textContent.trim());
+  let visibleLetters = 0;
+  introName.textContent = "";
+  introName.classList.add("is-typing");
+
+  introTypingTimer = window.setInterval(() => {
+    visibleLetters += 1;
+    introName.textContent = letters.slice(0, visibleLetters).join("");
+    if (visibleLetters === letters.length) {
+      window.clearInterval(introTypingTimer);
+      introName.classList.remove("is-typing");
+    }
+  }, 75);
+}
 
 function closeIntro() {
   if (!introScreen || introScreen.classList.contains("is-hidden")) return;
 
+  window.clearInterval(introTypingTimer);
   introScreen.classList.add("is-hidden");
   introScreen.setAttribute("aria-hidden", "true");
   introScreen.inert = true;
@@ -30,6 +51,7 @@ if (introScreen) {
   if (introSeen || window.location.hash) {
     closeIntro();
   } else {
+    typeIntroName();
     introScreen.addEventListener("click", closeIntro, { once: true });
   }
 }

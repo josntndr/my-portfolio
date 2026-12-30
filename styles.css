@@ -3230,6 +3230,7 @@ body.intro-active .site-shell {
 
 /* Focused portfolio introduction */
 .intro-screen {
+  grid-template-columns: minmax(0, 1fr);
   overflow: hidden;
   padding: 1.25rem;
   background: radial-gradient(circle at 50% 45%, #fff 0%, #fff4fa 55%, #fde7f2 100%);
@@ -3247,6 +3248,7 @@ body.intro-active .site-shell {
 
 .intro-screen__inner {
   width: min(900px, 100%);
+  grid-template-columns: minmax(0, 1fr);
   min-height: 0;
   gap: 0;
   padding: 1.5rem 0;
@@ -3254,6 +3256,7 @@ body.intro-active .site-shell {
 
 .intro-screen__title {
   position: relative;
+  width: 100%;
   font-size: clamp(2.8rem, 6vw, 5.5rem);
   line-height: 1.06;
   letter-spacing: -0.055em;
@@ -3261,37 +3264,35 @@ body.intro-active .site-shell {
   animation: none;
 }
 
-.intro-screen__title::after {
-  content: "";
+.intro-screen__title::before {
+  content: attr(data-full-name);
   display: block;
-  width: min(42%, 15rem);
-  height: 3px;
-  margin: 0.65rem auto 0;
-  border-radius: 999px;
-  background: linear-gradient(90deg, transparent, #ec4899, transparent);
-  box-shadow: 0 4px 18px rgba(219, 39, 119, 0.25);
-  transform-origin: center;
-  animation: intro-name-line 1.2s ease-out both;
+  visibility: hidden;
 }
 
 .intro-name {
+  position: absolute;
+  inset: 0;
+  display: block;
   white-space: normal;
-  background: linear-gradient(110deg, #9d174d 0%, #be185d 30%, #db2777 48%, #be185d 60%, #9d174d 100%);
-  background-size: 220% 100%;
+  background: linear-gradient(110deg, #9d174d, #be185d 55%, #db2777);
   -webkit-background-clip: text;
   background-clip: text;
-  filter: drop-shadow(0 9px 14px rgba(190, 24, 93, 0.13));
-  animation: intro-name-shimmer 7s ease-in-out infinite;
 }
 
-@keyframes intro-name-shimmer {
-  0%, 15% { background-position: 100% center; }
-  55%, 100% { background-position: 0% center; }
+.intro-name.is-typing::after {
+  content: "";
+  display: inline-block;
+  width: 0.055em;
+  height: 0.82em;
+  margin-left: 0.06em;
+  vertical-align: -0.08em;
+  background: #be185d;
+  animation: intro-caret-blink 0.7s step-end infinite;
 }
 
-@keyframes intro-name-line {
-  from { opacity: 0; transform: scaleX(0.2); }
-  to { opacity: 1; transform: scaleX(1); }
+@keyframes intro-caret-blink {
+  50% { opacity: 0; }
 }
 
 .intro-screen__role {
@@ -3372,8 +3373,7 @@ body.intro-active .site-shell {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .intro-name { animation: none !important; background-position: 50% center; }
-  .intro-screen__title::after { animation: none !important; }
+  .intro-name.is-typing::after { animation: none !important; }
   .tech-showcase .tech-icon { opacity: 1; animation: none !important; }
   .tech-showcase .tech-3d-img { animation: none !important; }
 }
