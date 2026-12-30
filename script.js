@@ -230,7 +230,6 @@ if (heroTitleFrame && heroTitleStage) {
 const aboutSection = document.querySelector("#about");
 const aboutPortraitFrame = aboutSection?.querySelector(".about-portrait-frame");
 const aboutTabs = Array.from(aboutSection?.querySelectorAll('[role="tab"]') ?? []);
-const aboutDesignToggle = aboutSection?.querySelector("#about-design-toggle");
 
 if (aboutTabs.length) {
   const activateAboutTab = (selectedTab, moveFocus = false) => {
@@ -260,14 +259,6 @@ if (aboutTabs.length) {
       event.preventDefault();
       activateAboutTab(aboutTabs[nextIndex], true);
     });
-  });
-}
-
-if (aboutSection && aboutDesignToggle) {
-  aboutDesignToggle.addEventListener("click", () => {
-    const isEnabled = aboutDesignToggle.getAttribute("aria-pressed") !== "true";
-    aboutDesignToggle.setAttribute("aria-pressed", String(isEnabled));
-    aboutSection.classList.toggle("is-design-view", isEnabled);
   });
 }
 
