@@ -13,7 +13,7 @@
     href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap"
     rel="stylesheet">
   <link rel="icon" type="image/svg+xml" href="images/logo.svg">
-  <link rel="stylesheet" href="styles.css?v=work-experience-7">
+  <link rel="stylesheet" href="styles.css?v=hero-design-tool-1">
   <noscript>
     <style>
       body {
@@ -121,6 +121,7 @@
 
     <main>
     <section class="hero-section" id="hero">
+      <div class="hero-cursor-field" aria-hidden="true"></div>
       <div class="hero-visuals" aria-hidden="true">
         <div class="hero-visual hero-visual--code">
           <span class="hero-visual__top"></span>
@@ -137,13 +138,19 @@
       </div>
       <div class="container hero-layout">
         <div class="hero-copy">
-          <h1 data-reveal>
-            <span class="hero-name">Josephine J.</span>
-            <span class="hero-name text-gradient">Santander</span>
-          </h1>
+          <div class="hero-title-frame">
+            <h1>
+              <span class="hero-name">Josephine J.</span>
+              <span class="hero-name text-gradient">Santander</span>
+            </h1>
+            <span class="hero-title-frame__handle hero-title-frame__handle--tl" aria-hidden="true"></span>
+            <span class="hero-title-frame__handle hero-title-frame__handle--tr" aria-hidden="true"></span>
+            <span class="hero-title-frame__handle hero-title-frame__handle--bl" aria-hidden="true"></span>
+            <span class="hero-title-frame__handle hero-title-frame__handle--br" aria-hidden="true"></span>
+          </div>
           <p class="hero-role" data-reveal>
             <span class="hero-role__static">I build</span>
-            <span class="hero-role__rotate" id="hero-rotate" aria-live="polite">clean web interfaces</span>
+            <span class="hero-role__rotate" id="hero-rotate" aria-live="polite">smooth user experiences</span>
           </p>
           <p class="hero-text" data-reveal>
             Computer Science student specializing in Software Engineering — focused on clarity,

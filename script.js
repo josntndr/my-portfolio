@@ -79,6 +79,81 @@ if (introScreen) {
   }
 }
 
+const heroSection = document.querySelector("#hero");
+const heroTitleFrame = heroSection?.querySelector(".hero-title-frame");
+const heroVisualCards = heroSection?.querySelectorAll(".hero-visual");
+const hasFinePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+
+if (heroTitleFrame) {
+  const drawHeroSelection = () => heroTitleFrame.classList.add("is-drawn");
+
+  if (!introScreen || introScreen.classList.contains("is-hidden") || prefersReducedMotion) {
+    drawHeroSelection();
+  } else {
+    const introStateObserver = new MutationObserver(() => {
+      if (introScreen.classList.contains("is-hidden")) {
+        drawHeroSelection();
+        introStateObserver.disconnect();
+      }
+    });
+    introStateObserver.observe(introScreen, { attributes: true, attributeFilter: ["class"] });
+  }
+}
+
+if (heroSection && !prefersReducedMotion && hasFinePointer) {
+  let pointerTargetX = 0;
+  let pointerTargetY = 0;
+  let pointerCurrentX = 0;
+  let pointerCurrentY = 0;
+  let pointerFrame = 0;
+
+  const easeHeroLight = () => {
+    pointerCurrentX += (pointerTargetX - pointerCurrentX) * 0.18;
+    pointerCurrentY += (pointerTargetY - pointerCurrentY) * 0.18;
+    heroSection.style.setProperty("--hero-pointer-x", `${pointerCurrentX.toFixed(1)}px`);
+    heroSection.style.setProperty("--hero-pointer-y", `${pointerCurrentY.toFixed(1)}px`);
+
+    if (Math.abs(pointerTargetX - pointerCurrentX) > 0.35 || Math.abs(pointerTargetY - pointerCurrentY) > 0.35) {
+      pointerFrame = window.requestAnimationFrame(easeHeroLight);
+    } else {
+      pointerCurrentX = pointerTargetX;
+      pointerCurrentY = pointerTargetY;
+      heroSection.style.setProperty("--hero-pointer-x", `${pointerCurrentX.toFixed(1)}px`);
+      heroSection.style.setProperty("--hero-pointer-y", `${pointerCurrentY.toFixed(1)}px`);
+      pointerFrame = 0;
+    }
+  };
+
+  heroSection.addEventListener("pointermove", (event) => {
+    const bounds = heroSection.getBoundingClientRect();
+    const localX = event.clientX - bounds.left;
+    const localY = event.clientY - bounds.top;
+    const offsetX = localX / bounds.width - 0.5;
+    const offsetY = localY / bounds.height - 0.5;
+
+    pointerTargetX = localX;
+    pointerTargetY = localY;
+    if (!pointerFrame) pointerFrame = window.requestAnimationFrame(easeHeroLight);
+    heroSection.classList.add("is-pointer-active");
+
+    heroVisualCards?.forEach((card, index) => {
+      const depth = index === 0 ? 13 : -13;
+      card.style.setProperty("--hero-card-x", `${(-offsetX * depth).toFixed(1)}px`);
+      card.style.setProperty("--hero-card-y", `${(-offsetY * 8).toFixed(1)}px`);
+    });
+  });
+
+  heroSection.addEventListener("pointerleave", () => {
+    window.cancelAnimationFrame(pointerFrame);
+    pointerFrame = 0;
+    heroSection.classList.remove("is-pointer-active");
+    heroVisualCards?.forEach((card) => {
+      card.style.setProperty("--hero-card-x", "0px");
+      card.style.setProperty("--hero-card-y", "0px");
+    });
+  });
+}
+
 if (menuToggle && siteNav) {
   // Small mobile-nav helper for better usability on narrow screens.
   menuToggle.addEventListener("click", () => {
@@ -588,23 +663,22 @@ const rotateEl = document.querySelector("#hero-rotate");
 
 if (rotateEl && !prefersReducedMotion) {
   const words = [
-    "clean web interfaces",
-    "responsive layouts",
     "smooth user experiences",
-    "modern front-ends",
+    "clean web interfaces",
+    "responsive dashboards",
   ];
   let wordIndex = 0;
+  rotateEl.textContent = words[wordIndex];
 
-  setInterval(() => {
+  window.setInterval(() => {
     wordIndex = (wordIndex + 1) % words.length;
     rotateEl.style.opacity = "0";
-    rotateEl.style.transform = "translateY(6px)";
-    rotateEl.style.transition = "opacity 0.3s ease, transform 0.3s ease";
+    rotateEl.style.transform = "translateY(4px)";
 
-    setTimeout(() => {
+    window.setTimeout(() => {
       rotateEl.textContent = words[wordIndex];
       rotateEl.style.opacity = "1";
       rotateEl.style.transform = "translateY(0)";
-    }, 300);
-  }, 2600);
+    }, 650);
+  }, 4800);
 }
