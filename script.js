@@ -639,10 +639,17 @@ const runCounter = (el) => {
 };
 
 if (counters.length && "IntersectionObserver" in window) {
+  const pendingCounters = new Set();
   const counterObserver = new IntersectionObserver(
     (entries, observer) => {
       entries.forEach((entry) => {
         if (entry.isIntersecting) {
+          if (introScreen && !introScreen.classList.contains("is-hidden")) {
+            pendingCounters.add(entry.target);
+            return;
+          }
+
+          pendingCounters.delete(entry.target);
           runCounter(entry.target);
           observer.unobserve(entry.target);
         }
@@ -652,6 +659,24 @@ if (counters.length && "IntersectionObserver" in window) {
   );
 
   counters.forEach((el) => counterObserver.observe(el));
+
+  if (introScreen && !introScreen.classList.contains("is-hidden")) {
+    const introCounterObserver = new MutationObserver(() => {
+      if (!introScreen.classList.contains("is-hidden")) return;
+
+      pendingCounters.forEach((el) => {
+        const bounds = el.getBoundingClientRect();
+        if (bounds.bottom > 0 && bounds.top < window.innerHeight) {
+          pendingCounters.delete(el);
+          runCounter(el);
+          counterObserver.unobserve(el);
+        }
+      });
+      introCounterObserver.disconnect();
+    });
+
+    introCounterObserver.observe(introScreen, { attributes: true, attributeFilter: ["class"] });
+  }
 } else {
   counters.forEach((el) => {
     el.textContent = el.getAttribute("data-count-target") || el.textContent;
