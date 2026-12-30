@@ -2,15 +2,11 @@ const menuToggle = document.querySelector(".menu-toggle");
 const siteNav = document.querySelector(".site-nav");
 const navLinks = document.querySelectorAll(".site-nav a");
 const introScreen = document.querySelector("#intro-screen");
-const introEnter = document.querySelector("#intro-enter");
-const heroSection = document.querySelector("#hero");
 const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-let introTimer;
 
 function closeIntro() {
   if (!introScreen || introScreen.classList.contains("is-hidden")) return;
 
-  window.clearTimeout(introTimer);
   introScreen.classList.add("is-hidden");
   introScreen.setAttribute("aria-hidden", "true");
   introScreen.inert = true;
@@ -34,14 +30,7 @@ if (introScreen) {
   if (introSeen || window.location.hash) {
     closeIntro();
   } else {
-    introTimer = window.setTimeout(closeIntro, 2500);
-    introEnter?.addEventListener("click", closeIntro);
-    window.addEventListener("pointerdown", closeIntro, { once: true });
-    window.addEventListener("wheel", closeIntro, { once: true, passive: true });
-    window.addEventListener("touchstart", closeIntro, { once: true, passive: true });
-    window.addEventListener("keydown", (event) => {
-      if (event.key !== "Tab" && !event.metaKey && !event.ctrlKey && !event.altKey) closeIntro();
-    });
+    introScreen.addEventListener("click", closeIntro, { once: true });
   }
 }
 
