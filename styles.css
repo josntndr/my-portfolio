@@ -2350,21 +2350,6 @@ body.intro-active .site-shell {
   line-height: 1.7;
 }
 
-#about .about-summary {
-  min-height: 10.8rem;
-  padding: clamp(1rem, 2.2vw, 1.55rem);
-  border: 1px solid rgba(244, 114, 182, 0.34);
-  border-radius: 1.4rem;
-  background: rgba(49, 27, 42, 0.9);
-  color: var(--about-muted);
-}
-
-#about .about-summary p {
-  margin: 0;
-  color: var(--about-muted);
-  line-height: 1.75;
-}
-
 #about .about-skill-tags {
   display: flex;
   flex-wrap: wrap;
