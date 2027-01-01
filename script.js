@@ -100,6 +100,16 @@ if (heroTitleFrame && heroTitleStage) {
 
   const clamp = (value, min, max) => Math.min(Math.max(value, min), max);
   const cropHandles = Array.from(heroTitleFrame.querySelectorAll("[data-resize-corner]"));
+  const cropSizeTag = heroTitleFrame.querySelector(".hero-title-frame__size");
+
+  const updateCropSizeTag = () => {
+    if (!cropSizeTag) return;
+    const { width, height } = heroTitleFrame.getBoundingClientRect();
+    cropSizeTag.textContent = `${Math.round(width)} × ${Math.round(height)}`;
+  };
+
+  updateCropSizeTag();
+  if (document.fonts?.ready) document.fonts.ready.then(updateCropSizeTag);
 
   const readCropBounds = () => {
     const bounds = heroTitleFrame.getBoundingClientRect();
@@ -113,6 +123,7 @@ if (heroTitleFrame && heroTitleStage) {
     heroTitleFrame.style.top = `${top - stageBounds.top}px`;
     heroTitleFrame.style.width = `${right - left}px`;
     heroTitleFrame.style.height = `${bottom - top}px`;
+    updateCropSizeTag();
   };
 
   const resizeCropFromCorner = (corner, startBounds, deltaX, deltaY) => {
@@ -145,6 +156,7 @@ if (heroTitleFrame && heroTitleStage) {
     ["inset", "left", "top", "right", "bottom", "width", "height"].forEach((property) => {
       heroTitleFrame.style.removeProperty(property);
     });
+    updateCropSizeTag();
   };
 
   let resizeState = null;
@@ -214,7 +226,10 @@ if (heroTitleFrame && heroTitleStage) {
   });
 
   window.addEventListener("resize", () => {
-    if (!heroTitleFrame.style.width || !heroTitleFrame.style.height) return;
+    if (!heroTitleFrame.style.width || !heroTitleFrame.style.height) {
+      updateCropSizeTag();
+      return;
+    }
 
     const sectionBounds = heroSection.getBoundingClientRect();
     const frameBounds = readCropBounds();
@@ -827,7 +842,11 @@ if (rotateEl && !prefersReducedMotion) {
     "responsive dashboards",
   ];
   let wordIndex = 0;
-  rotateEl.textContent = words[wordIndex];
+  const setRoleWord = (word) => {
+    rotateEl.textContent = word;
+    rotateEl.classList.toggle("has-hand-underline", word === "clean web interfaces");
+  };
+  setRoleWord(words[wordIndex]);
 
   window.setInterval(() => {
     wordIndex = (wordIndex + 1) % words.length;
@@ -835,7 +854,7 @@ if (rotateEl && !prefersReducedMotion) {
     rotateEl.style.transform = "translateY(4px)";
 
     window.setTimeout(() => {
-      rotateEl.textContent = words[wordIndex];
+      setRoleWord(words[wordIndex]);
       rotateEl.style.opacity = "1";
       rotateEl.style.transform = "translateY(0)";
     }, 650);
