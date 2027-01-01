@@ -690,6 +690,7 @@ if (sections.length && "IntersectionObserver" in window) {
 const progressBar = document.querySelector("#scroll-progress-bar");
 const siteHeader = document.querySelector("#site-header");
 const backToTop = document.querySelector("#back-to-top");
+const aboutAccentUnderline = document.querySelector("#about .about-heading__accent");
 let scrollTicking = false;
 
 const updateOnScroll = () => {
@@ -709,6 +710,14 @@ const updateOnScroll = () => {
     backToTop.classList.toggle("is-visible", scrollTop > 600);
   }
 
+  if (aboutAccentUnderline && !prefersReducedMotion) {
+    const headingBounds = aboutAccentUnderline.getBoundingClientRect();
+    const headingHeight = headingBounds.bottom - headingBounds.top;
+    const travelDistance = window.innerHeight + headingHeight;
+    const underlineProgress = Math.max(0, Math.min(1, (window.innerHeight - headingBounds.top) / travelDistance));
+    aboutAccentUnderline.style.setProperty("--about-underline-progress", underlineProgress.toFixed(4));
+  }
+
   scrollTicking = false;
 };
 
@@ -722,6 +731,8 @@ window.addEventListener(
   },
   { passive: true }
 );
+
+window.addEventListener("resize", updateOnScroll);
 
 updateOnScroll();
 
