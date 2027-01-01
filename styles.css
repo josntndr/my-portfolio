@@ -1366,17 +1366,6 @@ body.intro-active .site-shell {
 .brand {
   display: inline-flex;
   align-items: center;
-  gap: 0.7rem;
-}
-
-.brand::before {
-  content: "";
-  width: 0.58rem;
-  height: 0.58rem;
-  flex: 0 0 auto;
-  border-radius: 50%;
-  background: #f472b6;
-  box-shadow: 0 0 0 0.28rem rgba(244, 114, 182, 0.11);
 }
 
 .brand-name {
@@ -1518,7 +1507,6 @@ body.intro-active .site-shell {
 }
 
 @media (min-width: 821px) and (max-width: 1080px) {
-  .brand { gap: 0.55rem; }
   .brand-name { font-size: 1rem; }
   .site-nav { gap: 0.04rem; }
   .nav-link { padding-inline: 0.46rem; font-size: 0.83rem; }
